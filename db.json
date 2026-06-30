@@ -6,9 +6,8 @@
       "telefono": "3815551234",
       "tipoEntrega": "Delivery",
       "direccion": "Av. Mitre 804",
-      "producto": "Hamburguesa Comun",
-      "cantidad": 2,
-      "precio": 8000,
+      "productoId": 4,
+      "cantidad": 2,      
       "especificaciones": "Sin tomate",
       "estado": "Pendiente"
     },
@@ -18,9 +17,8 @@
       "telefono": "3815551234",
       "tipoEntrega": "Delivery",
       "direccion": "Mendoza 567",
-      "producto": "Pizza Malajo",
+      "productoId": 2,
       "cantidad": 1,
-      "precio": 8000,
       "especificaciones": "Agregar cheddar",
       "estado": "En preparación"
     },
@@ -30,9 +28,8 @@
       "telefono": "3816001122",
       "tipoEntrega": "Retiro en local",
       "direccion": "",
-      "producto": "Pizza Muzarella",
-      "cantidad": 1,
-      "precio": 7500,
+      "productoId": 1,
+      "cantidad": 1,      
       "especificaciones": "Extra orégano",
       "estado": "Listo"
     },
@@ -42,9 +39,8 @@
       "telefono": "3814789654",
       "tipoEntrega": "Delivery",
       "direccion": "Belgrano 789",
-      "producto": "Papas Cheddar",
-      "cantidad": 2,
-      "precio": 6000,
+      "productoId": 10,
+      "cantidad": 2,      
       "especificaciones": "Sin mayonesa",
       "estado": "Entregado"
     }
