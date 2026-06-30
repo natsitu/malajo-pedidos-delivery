@@ -1,9 +1,14 @@
 import { productos } from "./data/productos";
+import Header from "./components/Header";
+import "./styles/App.css";
 
 function App() {
   return (
-    <div className="containerPrincipal">
-      <h1 className="titulo">Malajo, Gestión de Pedidos de Delivery</h1>
+    <>
+      <Header/>
+
+      <main className="app-main">
+       <div className="containerPrincipal">
 
       <div className="card">
         <div className="cardHeader">
@@ -19,6 +24,12 @@ function App() {
       </ul>
       </div>
     </div>
+  
+      </main>
+    </>
   );
 }
 export default App
+
+
+
