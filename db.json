@@ -1,0 +1,16 @@
+{
+  "pedidos": [
+    {
+      "id": 1,
+      "cliente": "Juan Pérez",
+      "telefono": "3815551234",
+      "tipoEntrega": "Delivery",
+      "direccion": "Av. Mitre 804",
+      "producto": "Hamburguesa Comun",
+      "cantidad": 2,
+      "precio": 16000,
+      "especificaciones": "Sin tomate",
+      "estado": "Pendiente"
+    }
+  ]
+}
