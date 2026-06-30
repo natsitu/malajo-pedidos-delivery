@@ -8,9 +8,45 @@
       "direccion": "Av. Mitre 804",
       "producto": "Hamburguesa Comun",
       "cantidad": 2,
-      "precio": 16000,
+      "precio": 8000,
       "especificaciones": "Sin tomate",
       "estado": "Pendiente"
+    },
+    {
+      "id": 2,
+      "cliente": "María Gómez",
+      "telefono": "3815551234",
+      "tipoEntrega": "Delivery",
+      "direccion": "Mendoza 567",
+      "producto": "Pizza Malajo",
+      "cantidad": 1,
+      "precio": 8000,
+      "especificaciones": "Agregar cheddar",
+      "estado": "En preparación"
+    },
+    {
+      "id": 3,
+      "cliente": "Lucas Díaz",
+      "telefono": "3816001122",
+      "tipoEntrega": "Retiro en local",
+      "direccion": "",
+      "producto": "Pizza Muzarella",
+      "cantidad": 1,
+      "precio": 7500,
+      "especificaciones": "Extra orégano",
+      "estado": "Listo"
+    },
+    {
+      "id": 4,
+      "cliente": "Sofía Martínez",
+      "telefono": "3814789654",
+      "tipoEntrega": "Delivery",
+      "direccion": "Belgrano 789",
+      "producto": "Papas Cheddar",
+      "cantidad": 2,
+      "precio": 6000,
+      "especificaciones": "Sin mayonesa",
+      "estado": "Entregado"
     }
   ]
 }
