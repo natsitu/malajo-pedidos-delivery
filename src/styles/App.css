@@ -5,7 +5,7 @@
   --color-blanco: #ffffff;
   --color-borde: #dddddd3a;
 
-
+/*Header*/
 }
 
 body {
@@ -39,4 +39,37 @@ body {
   letter-spacing: 1px;
   font-family: "Trebuchet MS", Arial, sans-serif;
 
+}
+
+
+/*EstadoSelect */
+
+.estado-select {
+  border: none;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 2px 10px;
+  cursor: pointer;
+}
+
+.estado-pendiente {
+  background-color: #fff3cd;
+  color: #b8860b;
+
+}
+
+.estado-preparacion {
+  background-color: #cfe2ff;
+  color: #0d4a99;
+}
+
+.estado-listo {
+  background-color: #d1f0d1;
+  color: #1e7e34;
+}
+
+.estado-entregado {
+  background-color: #e2e3e5;
+  color: #495057;
 }
