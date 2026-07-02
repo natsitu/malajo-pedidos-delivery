@@ -28,7 +28,9 @@ function PedidoForm({
       setProductoId(String(pedidoEditando.productoId));
       setCantidad(pedidoEditando.cantidad);
       setEspecificaciones(pedidoEditando.especificaciones);
-    }
+    } else { // limpia los campos cuando pedidoEditando sea null. Utilizado para cuando se elimine al editar, no se muestren los datos anteriores
+      limpiarFormulario();
+  }
   }, [pedidoEditando]);
 
   // Buscamos el producto elegido dentro de productos.js.

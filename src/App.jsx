@@ -1,12 +1,13 @@
-import { productos } from "./data/productos";
 import { useState } from 'react';
 import { useEffect } from 'react';
 import Header from "./components/Header";
-import EstadoSelect from "./components/EstadoSelect";
+import PedidoTable from "./components/PedidoTable";
+import productos from "./data/productos";
+import PedidoForm from "./components/PedidoForm";
 import { obtenerPedidos, crearPedido, actualizarPedido, eliminarPedido, actualizarEstadoPedido} from "./services/pedidosService";
-
 import "./styles/App.css";
 
+const TARIFA_ENVIO = 1500; // ejemplo
 function App() {
 
 const [pedidos, setPedidos] = useState([]);          // lista de TODOS los pedidos, arranca vacía
@@ -29,13 +30,19 @@ const [pedidoEditando, setPedidoEditando] = useState(null);  // arranca en null 
     setPedidoEditando(pedido);
   } // funcion para guardar en el estado, cual pedido fue seleccionado para editar 
 
-  async function manejarEliminarProducto(id) { // elimina el pedido mediante el respectivo ID. Se comunica mediante la API y borra el registro en la db
+  async function manejarEliminarPedido(id) { // elimina el pedido mediante el respectivo ID. Se comunica mediante la API y borra el registro en la db
       try {
        await eliminarPedido(id);
 
        setPedidos((pedidosActuales) =>
         pedidosActuales.filter((pedido) => pedido.id !== id) // De la lista de pedidos, queda con todos menos con el  pedido cuyo id coincide con el eliminado
       ); // filtrer revisa la lista y crea una nueva con los pedidos que tienen un id diferente al id que se busca.
+
+        setPedidoEditando((pedidoActual) => // evitar que el formulario siga editando un pedido que ya fue eliminado.
+          pedidoActual && pedidoActual.id === id ? null : pedidoActual
+      );
+
+
       } catch(error) {
         console.log("Error al eliminar al pedido", error);
       }
@@ -66,6 +73,25 @@ const [pedidoEditando, setPedidoEditando] = useState(null);  // arranca en null 
   } // pasa cuando el usuario quiere editar el pedido, pero se arrepiente. 
   // Se debe volver al formulario en estado normal (vacio) sin guardar ningun cambio.
 
+async function manejarCambiarEstado(id, nuevoEstado) {
+  try {
+    const pedidoActualizado = await actualizarEstadoPedido(id, nuevoEstado); // se guarda la llamada api el pedidoActualizado
+      setPedidos((pedidosActuales) => 
+         pedidosActuales.map ((pd) =>
+            pd.id === pedidoActualizado.id ? pedidoActualizado : pd
+    )
+  );
+
+    setPedidoEditando((pedidoActual) => // evita la desincronizacion de la tabla y formulario al cambiar el estado
+     pedidoActual && pedidoActual.id === pedidoActualizado.id
+      ? pedidoActualizado 
+      : pedidoActual
+    );
+  }catch(error) {
+    console.error("Error al cambiar el estado del pedido:", error);
+  }
+}
+
 
 
   return (
@@ -75,22 +101,29 @@ const [pedidoEditando, setPedidoEditando] = useState(null);  // arranca en null 
     <main className="app-main">
       <div className="container-principal">
         <div className="row">
-             <div className="col-lg-4">
-                {/* aqui va <PedidoForm /> cuando esté listo, con las props:
-                productos, pedidoEditando, tarifaEnvio,
-                onGuardarPedido={manejarGuardarPedido},
-                onCancelarEdicion={manejarCancelarEdicion} */}
-              </div>
-              <div className="col-lg-8">
-                {/* aqui va <PedidoTable /> cuando esté listo, con las props:
-                pedidos, tarifaEnvio,
-                onEditarPedido={manejarEditarPedido},
-                onEliminarPedido={manejarEliminarPedido},
-                onCambiarEstado={manejarCambiarEstado} */}
-              </div>        
+<div className="col-lg-4">
+  <PedidoForm
+    productos={productos}
+    pedidoEditando={pedidoEditando}
+    tarifaEnvio={TARIFA_ENVIO}
+    onGuardarPedido={manejarGuardarPedido}
+    onCancelarEdicion={manejarCancelarEdicion}
+                  
+  ></PedidoForm>
+
+</div>
+<div className="col-lg-8">
+  <PedidoTable
+    pedidos={pedidos}
+    tarifaEnvio={TARIFA_ENVIO}
+    onEditarPedido={manejarEditarPedido}
+    onEliminarPedido={manejarEliminarPedido}
+    onCambiarEstado={manejarCambiarEstado}
+  />
+</div>    
+
         </div>
-      </div>
-      
+      </div>      
     </main>
     </>
   );
