@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 
 //Creamos el componente: formulario de pedidos, con sus respectivos props.
 function PedidoForm({
-  productos,  
-  pedidoEditando, 
+  productos,
+  pedidoEditando,
   tarifaEnvio,
   onGuardarPedido,
   onCancelarEdicion,
@@ -30,22 +30,25 @@ function PedidoForm({
       setProductoId(String(pedidoEditando.productoId));
       setCantidad(pedidoEditando.cantidad);
       setEspecificaciones(pedidoEditando.especificaciones);
+    } else {
+      // Si no hay pedido editando, el formulario queda vacío.
+      limpiarFormulario();
     }
-  }, [pedidoEditando]); 
+  }, [pedidoEditando]);
 
   // Buscamos el producto elegido dentro de productos.js.
   // El pedido guarda productoId, por eso comparamos el id del producto.
   const productoSeleccionado = productos.find(  //find busca un elemento dentro de una lista
-    (producto) => producto.id === Number(productoId)  
+    (producto) => producto.id === Number(productoId)
   );
 
   // Si hay un producto seleccionado, tomamos su precio desde productos.js.
   // Usamos Number porque en productos.js los precios están escritos como texto.
   const precioUnitario = productoSeleccionado
-    ? Number(productoSeleccionado.precio)  
+    ? Number(productoSeleccionado.precio)
     : 0;
 
-  // Cálculo del subtotal: precio del producto * cantidad.
+  // Cálculo del subtotal: precio del producto por cantidad.
   const subtotal = precioUnitario * cantidad;
 
   // Si es Delivery, se cobra tarifa de envío.
@@ -80,12 +83,11 @@ function PedidoForm({
 
   // Cambia el tipo de entrega.
   // Si el usuario elige Retiro en local, limpiamos la dirección porque no hace falta.
-  function cambiarTipoEntrega(event) {  //event es la información del evento que acaba de ocurrir.
+  function cambiarTipoEntrega(event) {
     const nuevoTipoEntrega = event.target.value;
 
-    setTipoEntrega(nuevoTipoEntrega);  //Actualiza el estado tipoEntrega.
+    setTipoEntrega(nuevoTipoEntrega);
 
-  //Si el usuario elige Retiro en local, se borra la dirección.
     if (nuevoTipoEntrega === "Retiro en local") {
       setDireccion("");
     }
@@ -148,19 +150,19 @@ function PedidoForm({
     onCancelarEdicion();
   }
 
-  return (  //El return devuelve el JSX que React va a mostrar en pantalla. En este caso, muestra el formulario para cargar o editar pedidos.
-        
-    <div className="card p-3 mb-4"> {/*p agrega espacio interno y mb margen abajo*/}
+  return (
+    <div className="card p-3 mb-4">  {/*p agrega espacio interno y mb margen abajo*/}
       <h2 className="h4 mb-3">
-        {pedidoEditando ? "Editar pedido" : "Nuevo pedido"} {/*Si pedidoEditando existe, mostrar “Editar pedido”. Si no existe, mostrar “Nuevo pedido”. */}
+        {pedidoEditando ? "Editar pedido" : "Nuevo pedido"}  {/*Si pedidoEditando existe, mostrar “Editar pedido”. Si no existe, mostrar “Nuevo pedido”. */}
       </h2>
 
-    {/*Si hay un pedido editándose, mostrar el estado actual.*/}
-      {pedidoEditando && (  
+      {/*Si hay un pedido editándose, mostrar el estado actual.*/}
+      {pedidoEditando && (
         <p>
-          Estado actual: <strong>{pedidoEditando.estado}</strong>  
+          Estado actual: <strong>{pedidoEditando.estado}</strong>
         </p>
       )}
+      
 
       {/*Cuando el usuario envíe el formulario, ejecutá esta función.
       El formulario usa onSubmit para ejecutar la función manejarEnvioFormulario cuando el usuario guarda el pedido.
