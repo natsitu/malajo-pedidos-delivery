@@ -1,0 +1,6 @@
+@Malajo.Api_HostAddress = http://localhost:5134
+
+GET {{Malajo.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

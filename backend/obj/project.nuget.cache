@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "DZzG8ZB0Zwk=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\WinterOS\\Documents\\malajo-pedidos-delivery\\backend\\Malajo.Api.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\WinterOS\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.14\\microsoft.aspnetcore.openapi.10.0.14.nupkg.sha512",
+    "C:\\Users\\WinterOS\\.nuget\\packages\\microsoft.openapi\\2.12.2\\microsoft.openapi.2.12.2.nupkg.sha512"
+  ],
+  "logs": []
+}
