@@ -27,10 +27,20 @@ namespace Malajo.Api.Migrations
                     b.Property<int>("Cantidad")
                         .HasColumnType("int");
 
-                    b.Property<string>("Entrega")
+                    b.Property<string>("Cliente")
                         .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("varchar(50)");
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("Direccion")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<string>("Especificaciones")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
 
                     b.Property<string>("Estado")
                         .IsRequired()
@@ -39,6 +49,16 @@ namespace Malajo.Api.Migrations
 
                     b.Property<int>("ProductoId")
                         .HasColumnType("int");
+
+                    b.Property<string>("Telefono")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)");
+
+                    b.Property<string>("TipoEntrega")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)");
 
                     b.Property<decimal>("Total")
                         .HasColumnType("decimal(10,2)");
@@ -72,14 +92,74 @@ namespace Malajo.Api.Migrations
                         new
                         {
                             Id = 1,
-                            Nombre = "Producto de ejemplo 1",
-                            Precio = 1000m
+                            Nombre = "Pizza Muzarella",
+                            Precio = 7500m
                         },
                         new
                         {
                             Id = 2,
-                            Nombre = "Producto de ejemplo 2",
-                            Precio = 2000m
+                            Nombre = "Pizza Malajo",
+                            Precio = 8000m
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Nombre = "Pizza Especial",
+                            Precio = 10000m
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Nombre = "Hamburguesa Comun",
+                            Precio = 8000m
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Nombre = "Super Hamburguesa",
+                            Precio = 14000m
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Nombre = "Sanguche de Milanesa comun",
+                            Precio = 9000m
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Nombre = "Sanguche de Milanesa especial",
+                            Precio = 10000m
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Nombre = "Napo para 1",
+                            Precio = 10000m
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Nombre = "Napo para 2",
+                            Precio = 18000m
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Nombre = "Papas Cheddar",
+                            Precio = 6000m
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Nombre = "Papas al Verdeo",
+                            Precio = 6000m
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Nombre = "Mexicano",
+                            Precio = 10000m
                         });
                 });
 
