@@ -1,5 +1,6 @@
 using Malajo.Api.Data;
 using Microsoft.EntityFrameworkCore;
+    using Malajo.Api.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,6 +12,11 @@ builder.Services.AddOpenApi();
 var connectionString = builder.Configuration.GetConnectionString("MalajoDb");
 builder.Services.AddDbContext<MalajoDbContext>(options =>
     options.UseMySQL(connectionString!));
+    
+
+
+builder.Services.AddScoped<IPedidoRepository, PedidoRepository>();
+builder.Services.AddScoped<IProductoRepository, ProductoRepository>();
 
 var app = builder.Build();
 
