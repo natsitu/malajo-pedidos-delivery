@@ -1,5 +1,6 @@
 using Malajo.Api.Data;
 using Malajo.Api.Repositories;
+using Malajo.Api.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -13,6 +14,7 @@ builder.Services.AddDbContext<MalajoDbContext>(options =>
 
 builder.Services.AddScoped<IPedidoRepository, PedidoRepository>();
 builder.Services.AddScoped<IProductoRepository, ProductoRepository>();
+builder.Services.AddScoped<IPedidoService, PedidoService>();
 
 // Permite que el frontend se comunique con la api desde su origen local, ya que usan puertos diferentes. 
 builder.Services.AddCors(options =>
