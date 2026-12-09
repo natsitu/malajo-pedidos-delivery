@@ -4,7 +4,7 @@ import Header from "./components/Header";
 import PedidoTable from "./components/PedidoTable";
 import productos from "./data/productos";
 import PedidoForm from "./components/PedidoForm";
-import { obtenerPedidos, crearPedido, actualizarPedido, eliminarPedido, actualizarEstadoPedido} from "./services/pedidosService";
+import { obtenerPedidos, crearPedido, actualizarPedido, eliminarPedido, cambiarEstadoPedido } from "./services/pedidosService";
 import "./styles/App.css";
 
 const TARIFA_ENVIO = 1500; // ejemplo
@@ -75,7 +75,7 @@ const [pedidoEditando, setPedidoEditando] = useState(null);  // arranca en null 
 
 async function manejarCambiarEstado(id, nuevoEstado) {
   try {
-    const pedidoActualizado = await actualizarEstadoPedido(id, nuevoEstado); // se guarda la llamada api el pedidoActualizado
+    const pedidoActualizado = await cambiarEstadoPedido(id, nuevoEstado); // se guarda la llamada api el pedidoActualizado
       setPedidos((pedidosActuales) => 
          pedidosActuales.map ((pd) =>
             pd.id === pedidoActualizado.id ? pedidoActualizado : pd

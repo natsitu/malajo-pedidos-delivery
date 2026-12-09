@@ -1,10 +1,9 @@
-// Esta es la URL base de la API creada con JSON Server.
-// Todos los pedidos se guardan y se consultan desde esta dirección.
-const API_URL = "http://localhost:3001/pedidos";
+//MODIFICACION url de pedidos de la api de malajo con el perfil https
+const API_URL = "https://localhost:7192/api/pedidos"
 
 
 // GET - Obtener todos los pedidos
-// Esta función sirve para traer la lista completa de pedidos desde db.json.
+// Esta función sirve para traer la lista completa de pedidos 
 export async function obtenerPedidos() {
   // fetch hace la petición a la API.
   // Como no indicamos método, por defecto usa GET.
@@ -25,7 +24,7 @@ export async function obtenerPedidos() {
 
 
 // POST - Crear un pedido nuevo
-// Esta función recibe un pedido y lo guarda en JSON Server.
+// Esta función recibe un pedido y lo guarda.
 export async function crearPedido(pedido) {
   const response = await fetch(API_URL, {
     // POST se usa para crear un nuevo registro.
@@ -44,7 +43,7 @@ export async function crearPedido(pedido) {
     throw new Error("Error al crear el pedido");
   }
 
-  // JSON Server devuelve el pedido creado, normalmente con su id.
+  //devuelve el pedido creado, normalmente con su id.
   const pedidoCreado = await response.json();
 
   return pedidoCreado;
@@ -94,8 +93,8 @@ export async function eliminarPedido(id) {
 
 // PATCH - Actualizar solamente el estado del pedido
 // Esta función se usa cuando cambiamos el estado desde la tabla.
-export async function actualizarEstadoPedido(id, nuevoEstado) {
-  const response = await fetch(`${API_URL}/${id}`, {
+export async function cambiarEstadoPedido(id, nuevoEstado) {
+  const response = await fetch(`${API_URL}/${id}/estado`, {
     // PATCH se usa para modificar solo una parte del registro.
     method: "PATCH",
 

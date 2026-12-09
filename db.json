@@ -8,7 +8,7 @@
       "productoId": 4,
       "cantidad": 4,
       "especificaciones": "Sin tomate",
-      "estado": "Listo",
+      "estado": "En preparacion",
       "id": "1"
     },
     {
@@ -20,7 +20,7 @@
       "productoId": 2,
       "cantidad": 1,
       "especificaciones": "Agregar cheddar",
-      "estado": "Listo"
+      "estado": "En preparacion"
     },
     {
       "cliente": "Lucas Díaz",
@@ -30,19 +30,19 @@
       "productoId": 1,
       "cantidad": 1,
       "especificaciones": "Extra orégano",
-      "estado": "Listo",
+      "estado": "Entregado",
       "id": "3"
     },
     {
-      "id": "4",
       "cliente": "Sofía Martínez",
       "telefono": "3814789654",
-      "tipoEntrega": "Delivery",
-      "direccion": "Belgrano 789",
-      "productoId": 10,
-      "cantidad": 2,
+      "tipoEntrega": "Retiro en local",
+      "direccion": "",
+      "productoId": 7,
+      "cantidad": 3,
       "especificaciones": "Sin mayonesa",
-      "estado": "En preparacion"
+      "estado": "Listo",
+      "id": "4"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
