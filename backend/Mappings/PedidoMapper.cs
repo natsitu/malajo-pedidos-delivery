@@ -14,7 +14,7 @@ public static class PedidoMapper
         {
             Cliente = dto.Cliente,
             Telefono = dto.Telefono,
-            Entrega = dto.TipoEntrega,
+            TipoEntrega = dto.TipoEntrega,
             Direccion = dto.Direccion,
             ProductoId = dto.ProductoId,
             Cantidad = dto.Cantidad,
@@ -27,7 +27,7 @@ public static class PedidoMapper
     {
         pedido.Cliente = dto.Cliente;
         pedido.Telefono = dto.Telefono;
-        pedido.Entrega = dto.TipoEntrega;
+        pedido.TipoEntrega = dto.TipoEntrega;
         pedido.Direccion = dto.Direccion;
         pedido.ProductoId = dto.ProductoId;
         pedido.Cantidad = dto.Cantidad;
@@ -42,7 +42,7 @@ public static class PedidoMapper
             Id = pedido.Id,
             Cliente = pedido.Cliente,
             Telefono = pedido.Telefono,
-            TipoEntrega = pedido.Entrega,
+            TipoEntrega = pedido.TipoEntrega,
             Direccion = pedido.Direccion,
             ProductoId = pedido.ProductoId,
             Cantidad = pedido.Cantidad,
