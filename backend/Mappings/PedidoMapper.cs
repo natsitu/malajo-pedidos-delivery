@@ -3,11 +3,11 @@ using Malajo.Api.Entities;
 
 namespace Malajo.Api.Mappings;
 
-// Pasa los datos de un DTO a la entidad Pedido y al revés.
-// Solo copia datos, no tiene reglas de negocio.
+// acá pasamos los datos del dto a la entidad Pedido y al revés.
+// ojo que solo copia datos, las reglas van en el service
 public static class PedidoMapper
 {
-    // De CrearPedidoDto a un Pedido nuevo.
+    // cuando llega un pedido nuevo desde el formulario
     public static Pedido AEntidad(CrearPedidoDto dto)
     {
         return new Pedido
@@ -22,7 +22,7 @@ public static class PedidoMapper
         };
     }
 
-    // Copia los datos de ActualizarPedidoDto sobre un Pedido que ya existe.
+    // cuando se edita un pedido que ya estaba cargado
     public static void ActualizarEntidad(Pedido pedido, ActualizarPedidoDto dto)
     {
         pedido.Cliente = dto.Cliente;
@@ -34,7 +34,7 @@ public static class PedidoMapper
         pedido.Especificaciones = dto.Especificaciones;
     }
 
-    // De Pedido a PedidoRespuestaDto, que es lo que la API le devuelve al front.
+    // esto es lo que le devolvemos a react
     public static PedidoRespuestaDto ARespuestaDto(Pedido pedido)
     {
         return new PedidoRespuestaDto

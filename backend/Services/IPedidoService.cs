@@ -2,21 +2,20 @@ using Malajo.Api.DTOs.Pedidos;
 
 namespace Malajo.Api.Services;
 
-// Interfaz del servicio de pedidos.
-// El controller usa esta interfaz, no la clase PedidoService directamente.
+// recordemos que el controller usa esta interfaz y no PedidoService directamente
 public interface IPedidoService
 {
     Task<List<PedidoRespuestaDto>> ObtenerTodosAsync();
 
-    // Devuelve null si el producto no existe.
+    // si el producto no existe devuelve null
     Task<PedidoRespuestaDto?> CrearAsync(CrearPedidoDto dto);
 
-    // Devuelve null si el pedido o el producto no existen.
+    // null si no encuentra el pedido o el producto
     Task<PedidoRespuestaDto?> ActualizarAsync(int id, ActualizarPedidoDto dto);
 
-    // Devuelve null si el pedido no existe.
+    // null si no encuentra el pedido
     Task<PedidoRespuestaDto?> CambiarEstadoAsync(int id, CambiarEstadoPedidoDto dto);
 
-    // Devuelve false si el pedido no existe.
+    // false si no había ningún pedido con ese id
     Task<bool> EliminarAsync(int id);
 }
