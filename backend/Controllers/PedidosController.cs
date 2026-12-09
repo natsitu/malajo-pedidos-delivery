@@ -1,5 +1,6 @@
 using Malajo.Api.DTOs.Pedidos;
 using Microsoft.AspNetCore.Mvc; // ControllerBase
+using Malajo.Api.Services;
 
 namespace Malajo.Api.Controllers;
 
@@ -27,10 +28,16 @@ public async Task<ActionResult<IEnumerable<PedidoRespuestaDto>>> ObtenerTodosAsy
 public async Task<ActionResult<PedidoRespuestaDto>> CrearAsync([FromBody] CrearPedidoDto dto)
 // Entrada: el json de react se convierte en CrearPedidoDto
 // Salida: PedidoRespuestaDto se envia a react como json (despues de pasar a servicio)
+{
+    var pedidoCreado = await _servicio.CrearAsync(dto);
+
+    if (pedidoCreado is null)
     {
-        var pedidoCreado = await _servicio.CrearAsync(dto);
-        return StatusCode(201, pedidoCreado);
+        return BadRequest();
     }
+
+    return StatusCode(201, pedidoCreado);
+}
 
 [HttpPut("{id}")] 
 public async Task<ActionResult<PedidoRespuestaDto>> ActualizarAsync(int id, [FromBody] ActualizarPedidoDto dto)
